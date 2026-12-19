@@ -1,0 +1,10 @@
+---
+layout: default
+---
+<section class="span-sec first" aria-labelledby="page-h">
+  {%- capture cmd -%}SELECT title, published FROM journal WHERE category = '{{ page.title }}';{%- endcapture -%}
+  {%- capture lede -%}<p>{{ page.posts.size }} {% if page.posts.size == 1 %}post{% else %}posts{% endif %} filed under {{ page.title }}.</p>{%- endcapture -%}
+  {% include span-head.html title=page.title cmd=cmd lede=lede %}
+  {% include rows.html posts=page.posts summary=true %}
+  {% include group-by.html %}
+</section>

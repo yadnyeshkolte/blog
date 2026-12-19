@@ -13,7 +13,10 @@ description: >- # used by seo meta and the atom feed
   A Developer's Journal by Yadnyesh Kolte
 
 baseurl: "/blog"
-url: "https://yadnyeshkolte.github.io"
+url: "https://yadnyeshkolte.pages.dev"
+
+# The portfolio this blog belongs to. Its trace rail links back here.
+portfolio: https://yadnyeshkolte.pages.dev/
 
 github:
   username: yadnyeshkolte
@@ -24,7 +27,7 @@ social:
   name: Yadnyesh Kolte
   email: yadnyeshkolte@gmail.com
   links:
-    - https://yadnyeshkolte.github.io
+    - https://yadnyeshkolte.pages.dev
     - https://twitter.com/yadnyeshkolte
     - https://github.com/yadnyeshkolte
     -
@@ -122,7 +125,7 @@ assets:
     env: # [development | production]
 
 pwa:
-  enabled: true # The option for PWA feature (installable)
+  enabled: false # The option for PWA feature (installable)
   cache:
   
     enabled: false # The option for PWA offline cache
@@ -145,7 +148,7 @@ kramdown:
     span:
       line_numbers: false
     block:
-      line_numbers: true
+      line_numbers: false
       start_line: 1
 
 collections:

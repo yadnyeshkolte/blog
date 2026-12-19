@@ -1,0 +1,25 @@
+---
+layout: default
+---
+{%- assign offset = paginator.page | minus: 1 | times: paginator.per_page -%}
+<section class="span-sec first" aria-labelledby="page-h">
+  {%- capture lede -%}
+  <p>Write-ups from GitHub Diaries, my blog. Most are working notes: what I built, why, and what I would explain in an interview.</p>
+  {%- endcapture -%}
+  {%- capture cmd -%}SELECT title, tags, published FROM journal ORDER BY published DESC LIMIT {{ paginator.per_page }} OFFSET {{ offset }};{%- endcapture -%}
+  {% include span-head.html title="Notes I wrote so I would remember" lede=lede cmd=cmd %}
+
+  {% include rows.html posts=paginator.posts summary=true %}
+
+  <nav class="rows-foot" aria-label="Pages">
+    <span class="muted">({{ paginator.posts.size }} of {{ paginator.total_posts }} rows)</span>
+    {%- if paginator.previous_page %}
+    <a href="{{ paginator.previous_page_path | relative_url }}">Newer posts</a>
+    {%- endif %}
+    {%- if paginator.next_page %}
+    <a href="{{ paginator.next_page_path | relative_url }}">Older posts</a>
+    {%- endif %}
+  </nav>
+
+  {% include group-by.html %}
+</section>

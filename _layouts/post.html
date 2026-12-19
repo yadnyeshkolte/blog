@@ -1,0 +1,86 @@
+---
+layout: default
+---
+{%- assign words = content | strip_html | number_of_words -%}
+{%- assign minutes = words | divided_by: 200 | at_least: 1 -%}
+{%- assign slug = page.url | split: '/' | last -%}
+<article class="span-sec first post" aria-labelledby="page-h">
+  {%- capture cmd -%}SELECT * FROM journal WHERE slug = '{{ slug }}';{%- endcapture -%}
+  {% include span-head.html title=page.title cmd=cmd %}
+
+  <dl class="record post-record">
+    <div>
+      <dt>Published</dt>
+      <dd><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%-d %b %Y' }}</time></dd>
+    </div>
+    {%- if page.last_modified_at %}
+    {%- assign upd = page.last_modified_at | date: '%Y%m%d' -%}
+    {%- assign pub = page.date | date: '%Y%m%d' -%}
+    {%- if upd != pub %}
+    <div>
+      <dt>Updated</dt>
+      <dd><time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: '%-d %b %Y' }}</time></dd>
+    </div>
+    {%- endif %}
+    {%- endif %}
+    <div>
+      <dt>Reading</dt>
+      <dd>{{ minutes }} min</dd>
+    </div>
+    {%- if page.categories.size > 0 %}
+    <div>
+      <dt>Filed under</dt>
+      <dd>
+        {%- for c in page.categories -%}
+        {%- capture href -%}/categories/{{ c | slugify | url_encode }}/{%- endcapture -%}
+        <a href="{{ href | relative_url }}">{{ c }}</a>{% unless forloop.last %}, {% endunless %}
+        {%- endfor -%}
+      </dd>
+    </div>
+    {%- endif %}
+  </dl>
+
+  {%- if page.image %}
+  {%- assign src = page.image.path | default: page.image -%}
+  <figure class="cover">
+    <img src="{{ src }}" alt="{{ page.image.alt | default: '' | xml_escape }}" fetchpriority="high"{% if page.image.lqip %} style="background-image: url('{{ page.image.lqip }}')"{% endif %}>
+    {%- if page.image.alt %}<figcaption>{{ page.image.alt }}</figcaption>{% endif %}
+  </figure>
+  {%- endif %}
+
+  <div class="prose">
+    {{ content }}
+  </div>
+
+  <footer class="post-end">
+    {%- if page.tags.size > 0 %}
+    <p class="cmd">SELECT tag FROM journal_tags WHERE slug = '{{ slug }}';</p>
+    <ul class="ups tag-list">
+      {%- for t in page.tags %}
+      {%- capture href -%}/tags/{{ t | slugify | url_encode }}/{%- endcapture %}
+      <li><a class="up up-live" href="{{ href | relative_url }}">{{ t }}</a></li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+
+    <ul class="post-nav">
+      {%- if page.previous %}
+      <li>
+        <a href="{{ page.previous.url | relative_url }}">
+          <span class="muted">Older</span>
+          <span class="row-title">{{ page.previous.title }}</span>
+        </a>
+      </li>
+      {%- endif %}
+      {%- if page.next %}
+      <li class="post-nav-next">
+        <a href="{{ page.next.url | relative_url }}">
+          <span class="muted">Newer</span>
+          <span class="row-title">{{ page.next.title }}</span>
+        </a>
+      </li>
+      {%- endif %}
+    </ul>
+    <p class="rows-foot"><a href="{{ '/' | relative_url }}">All posts</a></p>
+  </footer>
+</article>

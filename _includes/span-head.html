@@ -1,0 +1,23 @@
+{%- comment -%}
+  Same header as the portfolio's sections: span name and live time, then a
+  headline whose width grows with the time spent reading (see blog.js).
+  Params: title, cmd, lede (HTML), level (h1 by default).
+{%- endcomment -%}
+{%- assign level = include.level | default: 'h1' -%}
+<header class="span-head" style="--c: var(--c-query)">
+  <p class="span-meta">
+    <span class="span-swatch" aria-hidden="true"></span>
+    <span class="span-name">db.query</span>
+    <span class="span-ms" data-query-ms aria-hidden="true">0.00s</span>
+  </p>
+  <{{ level }} class="span-title" id="page-h" data-stretch>
+    <span class="h-live">{{ include.title }}</span>
+    <span class="h-room" aria-hidden="true">{{ include.title }}</span>
+  </{{ level }}>
+  {%- if include.lede %}
+  <div class="span-lede">{{ include.lede }}</div>
+  {%- endif %}
+  {%- if include.cmd %}
+  <p class="cmd">{{ include.cmd }}</p>
+  {%- endif %}
+</header>

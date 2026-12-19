@@ -1,0 +1,12 @@
+---
+layout: default
+---
+<section class="span-sec first" aria-labelledby="page-h">
+  {% include span-head.html title="Everything, by year" cmd="SELECT title, published FROM journal ORDER BY published DESC;" %}
+  {%- assign years = site.posts | group_by_exp: 'post', "post.date | date: '%Y'" %}
+  {%- for y in years %}
+  <h2 class="year"><span>{{ y.name }}</span> <span class="muted">{{ y.items.size }} {% if y.items.size == 1 %}post{% else %}posts{% endif %}</span></h2>
+  {% include rows.html posts=y.items %}
+  {%- endfor %}
+  {% include group-by.html %}
+</section>

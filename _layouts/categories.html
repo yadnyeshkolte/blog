@@ -1,0 +1,22 @@
+---
+layout: default
+---
+<section class="span-sec first" aria-labelledby="page-h">
+  {% include span-head.html title="Grouped by category" cmd="SELECT category, count(*), max(published) FROM journal GROUP BY category;" %}
+  {%- assign cats = site.categories | sort %}
+  <table class="groups">
+    <thead><tr><th scope="col">category</th><th scope="col">count</th><th scope="col">latest</th></tr></thead>
+    <tbody>
+      {%- for c in cats %}
+      {%- assign name = c | first %}{%- assign posts = c | last %}
+      {%- capture href -%}/categories/{{ name | slugify | url_encode }}/{%- endcapture %}
+      <tr>
+        <th scope="row"><a href="{{ href | relative_url }}">{{ name }}</a></th>
+        <td>{{ posts.size }}</td>
+        <td><time datetime="{{ posts[0].date | date_to_xmlschema }}">{{ posts[0].date | date: '%-d %b %Y' }}</time></td>
+      </tr>
+      {%- endfor %}
+    </tbody>
+  </table>
+  {% include group-by.html %}
+</section>

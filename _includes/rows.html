@@ -1,0 +1,18 @@
+{%- comment -%} Posts as result rows, the same rows as the portfolio's db.query section. {%- endcomment -%}
+<ul class="rows">
+  {%- for post in include.posts %}
+  <li>
+    <a href="{{ post.url | relative_url }}">
+      <span class="row-main">
+        <span class="row-title">{{ post.title }}</span>
+        {%- if include.summary %}
+        {%- assign sum = post.description | default: post.excerpt | strip_html | normalize_whitespace | truncate: 170 %}
+        <span class="row-sum">{{ sum }}</span>
+        {%- endif %}
+      </span>
+      <span class="row-tags">{{ post.categories | join: ', ' }}</span>
+      <time class="row-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%-d %b %Y' }}</time>
+    </a>
+  </li>
+  {%- endfor %}
+</ul>

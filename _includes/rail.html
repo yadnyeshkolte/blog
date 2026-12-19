@@ -1,0 +1,24 @@
+{%- comment -%}
+  The portfolio's trace waterfall. Every row but "Writing" links back to its
+  section on the portfolio; blog.js fills in the times from the shared trace.
+{%- endcomment -%}
+<ol class="wf">
+  {%- for s in site.data.spans %}
+  {%- if s.id == 'query' %}
+  <li class="is-active" data-span="{{ s.id }}">
+    <a href="{{ '/' | relative_url }}" style="--c: {{ s.color }}" aria-current="location">
+  {%- else %}
+  <li class="is-pending" data-span="{{ s.id }}">
+    <a href="{{ site.portfolio }}#{{ s.id }}" style="--c: {{ s.color }}">
+  {%- endif %}
+      <span class="wf-name">{{ s.name }}</span>
+      <span class="wf-label">{{ s.label }}</span>
+      <span class="wf-ms">{% if s.id == 'query' %}0.00s{% else %}pending{% endif %}</span>
+      <span class="wf-track" aria-hidden="true"><span class="wf-bar"></span><span class="wf-cap"></span></span>
+    </a>
+    {%- if s.id == 'query' and page.layout == 'post' %}
+    <ol class="wf-sub" data-toc aria-label="In this post"></ol>
+    {%- endif %}
+  </li>
+  {%- endfor %}
+</ol>

@@ -1,0 +1,21 @@
+---
+layout: default
+---
+{%- if page.url == '/404.html' %}
+<section class="span-sec first" aria-labelledby="page-h">
+  {%- capture lede -%}<p>Nothing here matches that address. It may have moved when the blog moved here from GitHub Pages; the posts are all listed below.</p>{%- endcapture -%}
+  {% include span-head.html title="0 rows" lede=lede cmd="SELECT * FROM journal WHERE url = :path;" %}
+  {% assign recent = site.posts | slice: 0, 10 %}
+  {% include rows.html posts=recent %}
+  {% include group-by.html %}
+</section>
+{%- else %}
+{%- assign heading = page.heading | default: page.title -%}
+<section class="span-sec first" aria-labelledby="page-h">
+  {% include span-head.html title=heading cmd=page.cmd lede=page.lede %}
+  <div class="prose">
+    {{ content }}
+  </div>
+  {% include group-by.html %}
+</section>
+{%- endif %}

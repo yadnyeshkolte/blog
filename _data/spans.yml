@@ -1,0 +1,11 @@
+# The portfolio's trace spans (github.com/yadnyeshkolte/yadnyesh-portfolio,
+# src/content.ts). Keep ids, names and colours in step with it: the blog
+# continues the same trace, with "query" as its own span.
+- { id: dns,   name: dns.resolve,      label: Who,      color: "var(--c-dns)" }
+- { id: tls,   name: tls.handshake,    label: About,    color: "var(--c-tls)" }
+- { id: work,  name: upstream.connect, label: Work,     color: "var(--c-work)" }
+- { id: route, name: router.match,     label: Stack,    color: "var(--c-route)" }
+- { id: pods,  name: pods.schedule,    label: Projects, color: "var(--c-pods)" }
+- { id: git,   name: git.log,          label: History,  color: "var(--c-git)" }
+- { id: query, name: db.query,         label: Writing,  color: "var(--c-query)" }
+- { id: ok,    name: 200 OK,           label: Contact,  color: "var(--c-ok)" }

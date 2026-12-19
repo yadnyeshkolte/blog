@@ -1,0 +1,20 @@
+---
+layout: default
+---
+<section class="span-sec first" aria-labelledby="page-h">
+  {% include span-head.html title="Grouped by tag" cmd="SELECT tag, count(*) FROM journal_tags GROUP BY tag ORDER BY count(*) DESC;" %}
+  {%- assign tags = site.tags | sort %}
+  {%- assign top = 1 %}
+  {%- for t in site.tags %}{% if t[1].size > top %}{% assign top = t[1].size %}{% endif %}{% endfor %}
+  <ul class="ups tag-cloud">
+    {%- for n in (1..top) reversed %}
+    {%- for t in tags %}
+    {%- if t[1].size == n %}
+    {%- capture href -%}/tags/{{ t[0] | slugify | url_encode }}/{%- endcapture %}
+    <li><a class="up up-live" href="{{ href | relative_url }}">{{ t[0] }} <span class="up-n">{{ n }}</span></a></li>
+    {%- endif %}
+    {%- endfor %}
+    {%- endfor %}
+  </ul>
+  {% include group-by.html %}
+</section>

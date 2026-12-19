@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#1c0a17">
+  {% seo %}
+  <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/img/favicon.svg' | relative_url }}">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ '/assets/fonts/anybody-latin-wdth-normal.woff2' | relative_url }}">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ '/assets/fonts/martian-mono-latin-wdth-normal.woff2' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/blog.css' | relative_url }}">
+  <script src="{{ '/assets/js/blog.js' | relative_url }}" defer></script>
+  {%- if page.mermaid %}
+  <script type="module" src="{{ '/assets/js/mermaid.js' | relative_url }}"></script>
+  {%- endif %}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <aside class="rail" aria-label="Request trace and site navigation">
+    <div class="rail-head">
+      <p class="req"><span class="req-verb">GET</span> /yadnyesh <span class="req-proto">HTTP/2</span></p>
+      <p class="trace-id" data-trace-id>trace</p>
+    </div>
+    <nav aria-label="Sections">
+      {% include rail.html %}
+    </nav>
+    <div class="rail-foot">
+      <p class="elapsed">
+        <span class="elapsed-k">elapsed</span>
+        <span class="elapsed-v" data-clock>00:00.00</span>
+      </p>
+      <p class="rail-note">
+        Each bar is the time you have spent in that section. It is measured in your browser and never leaves it.
+      </p>
+      <button type="button" class="shell-btn" data-search-open>Search the blog <kbd>/</kbd></button>
+    </div>
+  </aside>
+
+  <main id="main" class="main">
+    {{ content }}
+
+    <footer class="foot">
+      <p>Written by Yadnyesh Kolte. Built with Jekyll, set in Anybody and Martian Mono.</p>
+      <p class="foot-links">
+        <a href="{{ site.portfolio }}">Portfolio</a>
+        <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+        <a href="https://github.com/{{ site.github.username }}/blog">Source</a>
+      </p>
+    </footer>
+  </main>
+
+  <div class="tbar">
+    <div class="tbar-sheet" id="tbar-sheet" hidden>
+      {% include rail.html %}
+      <button type="button" class="shell-btn" data-search-open>Search the blog <kbd>/</kbd></button>
+    </div>
+    <button type="button" class="tbar-btn" aria-expanded="false" aria-controls="tbar-sheet">
+      <span class="tbar-stack" aria-hidden="true" data-stack></span>
+      <span class="tbar-row">
+        <span class="tbar-span" style="--c: var(--c-query)">db.query</span>
+        <span class="tbar-clock" data-clock>00:00.00</span>
+        <span class="tbar-hint">Sections</span>
+      </span>
+    </button>
+  </div>
+
+  <div class="term-wrap" data-search data-index="{{ '/assets/js/data/search.json' | relative_url }}" hidden>
+    <div class="term" role="dialog" aria-modal="true" aria-labelledby="search-title">
+      <div class="term-bar">
+        <span id="search-title">grep over {{ site.posts.size }} posts</span>
+        <button type="button" data-search-close>esc</button>
+      </div>
+      <div class="term-body">
+        <label class="term-in">
+          <span class="ps1">$&nbsp;</span><span class="term-cmd">grep -i&nbsp;</span>
+          <input type="search" data-search-input autocomplete="off" spellcheck="false" aria-label="Search posts" aria-controls="search-hits">
+        </label>
+        <p class="tl tl-out" data-search-status>Type to search titles, tags and text.</p>
+        <ol class="hits" id="search-hits" data-search-hits></ol>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
