@@ -22,6 +22,7 @@ if ls _posts/*-"$slug".md >/dev/null 2>&1; then
 fi
 
 quoted=$(printf '%s' "$title" | sed 's/\\/\\\\/g; s/"/\\"/g')
+mkdir -p assets/img/posts   # pictures go here
 cat > "$file" <<POST
 ---
 title: "$quoted"
@@ -29,12 +30,11 @@ date: $(TZ=Asia/Kolkata date '+%Y-%m-%d %H:%M:%S') +0530
 description: ""   # one sentence, shown in search results
 categories: [Notes]
 tags: [linux]
-# Remove the # from the lines you want:
-# image:
-#   path: /blog/assets/img/posts/picture.webp
-#   alt: What the picture shows
-# youtubeId: Jj1A36TeFkI
-# mermaid: true
+# To use one of these, remove just the # in front:
+#image:
+#  path: /blog/assets/img/posts/picture.webp
+#  alt: What the picture shows
+#mermaid: true
 ---
 
 Start with what you built or learned, in a sentence or two.

@@ -23,7 +23,6 @@ The block between the two `---` lines at the top of a post:
 | `categories` | One to four, shown beside the post in the portfolio |
 | `tags` | As many as you like, in lower case |
 | `image` | A picture at the top, with `path` and `alt` |
-| `youtubeId` | The part after `v=` in a YouTube address; shows the video |
 | `mermaid: true` | Turns on diagrams |
 | `published: false` | Hides the post |
 
@@ -37,7 +36,15 @@ The address of a post is its file name without the date. Renaming the file break
 ![What the picture shows](/blog/assets/img/posts/picture.webp)
 ```
 
+**A video.** The `id` is the part after `v=` in its YouTube address:
+
+```liquid
+{% include youtubePlayer.html id="Jj1A36TeFkI" %}
+```
+
 **Code.** Name the language after the three backticks: `bash`, `java`, `python`, `yaml`.
+
+Code that contains `{{` needs `{% raw %}` on the line before it and `{% endraw %}` on the line after, or Jekyll swallows that part.
 
 **A diagram.** Set `mermaid: true` in the front matter, then:
 
