@@ -63,7 +63,9 @@ git commit -m "Post: What I learned about GRUB"
 git push
 ```
 
-Pushing updates the copy on github.io. To update yadnyeshkolte.pages.dev, run `npm run deploy` in the portfolio folder; it fetches this repository from GitHub, so push first. The portfolio's list of posts updates by itself.
+That is all. The push starts the portfolio's pipeline, which builds the blog, tests it on staging and puts it on yadnyeshkolte.pages.dev. The portfolio's list of posts updates by itself. The copy on github.io is updated too.
+
+If the post does not appear, look at the Actions tab here, then at the one in the portfolio repository.
 
 ## The look
 

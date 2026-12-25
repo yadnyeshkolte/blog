@@ -1,0 +1,30 @@
+# The site at yadnyeshkolte.pages.dev/blog is built together with the portfolio.
+# This asks the portfolio's pipeline to run, which builds this repository's main
+# branch, tests it on staging and puts it live.
+name: Update yadnyeshkolte.pages.dev
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  start:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Start the portfolio's pipeline
+        env:
+          GH_TOKEN: ${{ secrets.PORTFOLIO_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::The secret PORTFOLIO_TOKEN is missing, so the site was not updated."
+            exit 1
+          fi
+          if ! gh workflow run deploy.yml -R yadnyeshkolte/yadnyesh-portfolio --ref main; then
+            echo "::error::GitHub refused. PORTFOLIO_TOKEN has probably expired: make a new one."
+            exit 1
+          fi
+          echo "Started. The rest happens in the portfolio repository, under Actions." >> "$GITHUB_STEP_SUMMARY"
