@@ -83,6 +83,8 @@
 
   --rail: 284px;
   --gut: clamp(20px, 5vw, 88px);
+  --col: 1160px; /* the text column */
+  --side: 0px;   /* extra space before it, on very wide screens */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
   color-scheme: dark;
@@ -166,13 +168,13 @@ img { display: block; max-width: 100%; height: auto; }
 
 .wf { display: grid; gap: 4px; }
 .wf > li > a {
-  display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; column-gap: 8px; row-gap: 7px;
+  display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; column-gap: 6px; row-gap: 7px;
   padding: 9px 8px 10px; margin-inline: -8px; width: calc(100% + 16px);
   border-radius: 6px; text-decoration: none;
 }
 .wf > li > a:hover { background: var(--ink-2); }
 .wf-label { grid-column: 1; grid-row: 1; font-size: 1rem; font-weight: 520; font-stretch: 96%; }
-.wf-name { grid-column: 2; grid-row: 1; font-size: 0.62rem; color: var(--mist); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wf-name { grid-column: 2; grid-row: 1; font-size: 0.66rem; color: var(--mist); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .wf-ms { grid-column: 3; grid-row: 1; font-size: 0.66rem; color: var(--mist); font-variant-numeric: tabular-nums; }
 .wf-track {
   grid-column: 1 / -1; grid-row: 2;
@@ -201,7 +203,7 @@ img { display: block; max-width: 100%; height: auto; }
 }
 .wf-sub a:hover { background: var(--ink-2); color: var(--bone); }
 .wf-sub .sub-label { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-.wf-sub .sub-ms { font-family: var(--mono); font-stretch: 87.5%; font-size: 0.6rem; font-variant-numeric: tabular-nums; }
+.wf-sub .sub-ms { font-family: var(--mono); font-stretch: 87.5%; font-size: 0.66rem; font-variant-numeric: tabular-nums; }
 .wf-sub .sub-track { grid-column: 1 / -1; position: relative; height: 3px; background: var(--rule); border-radius: 2px; overflow-x: clip; }
 .wf-sub .sub-bar { position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(0); transition: transform 0.2s linear; background: var(--c-query); border-radius: 2px; }
 .wf-sub .is-here a { color: var(--bone); }
@@ -222,10 +224,10 @@ kbd { font-size: 0.72rem; padding: 1px 7px; border: 1px solid var(--rule); borde
 
 .main {
   margin-left: var(--rail);
-  padding-inline: var(--gut);
+  padding-inline: calc(var(--gut) + var(--side)) var(--gut);
   container-type: inline-size;
 }
-.main > * { max-width: 1160px; }
+.main > * { max-width: var(--col); }
 
 .span-sec { padding-block: clamp(88px, 13vh, 150px); border-top: 1px solid var(--rule); }
 .span-sec.first { border-top: 0; padding-top: clamp(56px, 9vh, 104px); }
@@ -471,7 +473,7 @@ kbd { font-size: 0.72rem; padding: 1px 7px; border: 1px solid var(--rule); borde
   .row-tags { display: none; }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 860px), (max-width: 1080px) and (max-height: 500px) {
   .rail { display: none; }
   .main { margin-left: 0; padding-bottom: 72px; }
 
@@ -500,6 +502,36 @@ kbd { font-size: 0.72rem; padding: 1px 7px; border: 1px solid var(--rule); borde
   .prose pre.highlight, .prose pre { font-size: 0.7rem; }
   .post-nav { grid-template-columns: minmax(0, 1fr); }
   .post-nav-next { grid-column: 1; text-align: left; border-top: 1px solid var(--rule); }
+}
+
+/* Fingers need more room than a mouse */
+@media (pointer: coarse) {
+  .foot-links { gap: 6px; }
+  .foot-links a { padding: 0.65rem 8px; margin-block: -0.65rem; }
+  .group-by a { padding-block: 9px; }
+  .ups { gap: 8px 6px; }
+  .up { padding: 8px 13px; }
+  .code-copy { padding: 10px 14px; }
+  .term-bar button { padding: 12px 16px; margin-block: -4px; }
+  .rows-foot a { padding: 0.55rem 8px; margin: -0.55rem -8px; }
+}
+
+/* ---------- very large screens ---------- */
+
+/* Above 1920px everything grows together, so the page keeps its proportions.
+   On ultrawides the column also gets wider and moves towards the middle. */
+@media (min-width: 1921px) {
+  html { font-size: max(106.25%, min(0.8854vw, 1.574vh)); }
+  :root {
+    --rail: 16.7rem;
+    --gut: 5.18rem;
+    --col: clamp(68.25rem, 55vw, 80rem);
+    --spare: max(0px, 100vw - var(--rail) - 2 * var(--gut) - var(--col));
+    --side: clamp(0px, var(--spare) - 16vw, var(--spare) / 2);
+  }
+  .rows a { grid-template-columns: minmax(0, 1fr) minmax(0, 16.5rem) 6.6rem; }
+  .cover { max-width: 56.5rem; }
+  .term { width: min(46rem, 94vw); height: min(30.6rem, 76vh); }
 }
 
 @media (prefers-reduced-motion: reduce) {
